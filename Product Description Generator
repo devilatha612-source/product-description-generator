@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Description Generator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      background-color: #f4f6f8;
+      color: #1f2937;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 1.65rem;
+      color: #111827;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 14px;
+    }
+    label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #374151;
+    }
+    input, textarea, select {
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    button {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background-color: #1d4ed8;
+    }
+    .btn-secondary {
+      background-color: #e5e7eb;
+      color: #111827;
+    }
+    .btn-secondary:hover {
+      background-color: #d1d5db;
+    }
+    .output-box {
+      margin-top: 24px;
+      padding: 20px;
+      background-color: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Product Description Generator</h1>
+
+    <div class="grid">
+      <div class="field">
+        <label for="productName">Product Name</label>
+        <input type="text" id="productName" placeholder="e.g., AeroStep Running Shoes" />
+      </div>
+      <div class="field">
+        <label for="category">Category</label>
+        <input type="text" id="category" placeholder="e.g., Footwear / Fitness Gear" />
+      </div>
+      <div class="field">
+        <label for="targetAudience">Target Audience</label>
+        <input type="text" id="targetAudience" placeholder="e.g., daily runners and gym enthusiasts" />
+      </div>
+      <div class="field">
+        <label for="tone">Tone of Voice</label>
+        <select id="tone">
+          <option value="persuasive">Persuasive & Sales-Focused</option>
+          <option value="professional">Clean & Professional</option>
+          <option value="luxury">Premium & Luxury</option>
+          <option value="casual">Friendly & Casual</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="features">Key Features (comma-separated)</label>
+      <input type="text" id="features" placeholder="e.g., breathable mesh upper, shock-absorbing foam sole, ultra-lightweight design" />
+    </div>
+
+    <div class="field">
+      <label for="benefit">Main Problem Solved / Core Benefit</label>
+      <textarea id="benefit" rows="2" placeholder="e.g., reduces foot fatigue during long runs while keeping your feet cool and supported."></textarea>
+    </div>
+
+    <div class="actions">
+      <button class="btn-primary" onclick="generateDescription()">Generate Description</button>
+      <button class="btn-secondary" onclick="copyDescription()">Copy Text</button>
+    </div>
+
+    <div id="output" class="output-box">Enter your product details above and click "Generate Description".</div>
+  </div>
+
+  <script>
+    function generateDescription() {
+      const name = document.getElementById("productName").value.trim() || "This Product";
+      const category = document.getElementById("category").value.trim() || "everyday essential";
+      const audience = document.getElementById("targetAudience").value.trim() || "modern customers";
+      const tone = document.getElementById("tone").value;
+      const rawFeatures = document.getElementById("features").value.trim();
+      const benefit = document.getElementById("benefit").value.trim() || "delivers reliable performance and lasting comfort every day.";
+
+      const featureList = rawFeatures
+        ? rawFeatures.split(",").map(f => f.trim()).filter(Boolean)
+        : ["Durable build quality", "Thoughtful, user-friendly design", "Reliable everyday performance"];
+
+      const bullets = featureList.map(item => `• ${item.charAt(0).toUpperCase() + item.slice(1)}`).join("\n");
+
+      let intro = "";
+      let closing = "";
+
+      if (tone === "persuasive") {
+        intro = `Upgrade your routine with ${name} — the ultimate ${category} built specifically for ${audience}. Engineered to stand out, it ${benefit}`;
+        closing = `Order ${name} today and experience the difference from day one!`;
+      } else if (tone === "luxury") {
+        intro = `Crafted with precision and timeless elegance, ${name} redefines what ${audience} can expect from a ${category}. Designed with uncompromising attention to detail, it ${benefit}`;
+        closing = `Elevate your collection with ${name}.`;
+      } else if (tone === "casual") {
+        intro = `Meet your new favorite ${category}: ${name}! Made with ${audience} in mind, it effortlessly ${benefit}`;
+        closing = `Grab yours today and see why everyone is loving ${name}!`;
+      } else {
+        intro = `${name} is a high-performance ${category} designed for ${audience}. Built for consistency and ease of use, it ${benefit}`;
+        closing = `Choose ${name} for dependable quality you can count on.`;
+      }
+
+      const result = `${name.toUpperCase()}
+
+${intro}
+
+Key Highlights:
+${bullets}
+
+${closing}`;
+
+      document.getElementById("output").textContent = result;
+    }
+
+    function copyDescription() {
+      const text = document.getElementById("output").textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        alert("Product description copied to clipboard!");
+      });
+    }
+  </script>
+</body>
+</html>
